@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: citas-unicaribe-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MONGO_URI
+        sync: false   # Render te pedirá el valor (URI de MongoDB Atlas)
+      - key: CORS_ORIGIN
+        sync: false   # opcional
