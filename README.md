@@ -52,6 +52,21 @@ Para HTTP sin TLS en Android (desarrollo), agrega `android:usesCleartextTraffic=
 
 > En el plan gratuito el servicio se duerme tras 15 min sin tráfico y la primera petición puede tardar de 30 a 60 s. La app espera hasta 60 s por ese motivo.
 
+## Generar el APK
+La app ya apunta a `https://citas-ucaribe-api.onrender.com/api`.
+
+**Opción A (sin instalar nada):** sube el repo a GitHub → pestaña *Actions* → *Build APK* → *Run workflow*. Al terminar descarga `citas-unicaribe-apk` en *Artifacts* (zip con `app-release.apk`).
+
+**Opción B (local):**
+```bash
+cd app
+flutter create . --platforms=android --org mx.edu.unicaribe
+# agrega en android/app/src/main/AndroidManifest.xml, antes de <application>:
+#   <uses-permission android:name="android.permission.INTERNET"/>
+flutter build apk --release
+# resultado: build/app/outputs/flutter-apk/app-release.apk
+```
+
 ## Seguridad
 - Las credenciales van en `backend/.env` (ignorado por Git). Solo se sube `.env.example`.
 - El acceso es solo con matrícula, sin contraseña: agrega autenticación antes de usarlo en producción.
